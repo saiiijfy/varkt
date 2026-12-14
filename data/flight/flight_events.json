@@ -1,0 +1,688 @@
+{
+  "source": "flight on stock Kerbin in KSP 1.12.5 with kRPC 0.8.0",
+  "outcome": "orbit_above_atmosphere",
+  "liftoff_ut_s": 1077.1199999993105,
+  "events": [
+    {
+      "name": "Старт",
+      "t_s": 0.0,
+      "stage": 4
+    },
+    {
+      "name": "Сброс ускорителей",
+      "t_s": 66.63999999993939,
+      "stage": 3
+    },
+    {
+      "name": "Сброс обтекателя",
+      "t_s": 139.01999999987356,
+      "stage": 2
+    },
+    {
+      "name": "Разделение ступеней и запуск второй ступени",
+      "t_s": 139.01999999987356,
+      "stage": 1
+    },
+    {
+      "name": "Повторное включение второй ступени",
+      "t_s": 265.71999999975833,
+      "stage": 1
+    },
+    {
+      "name": "Отделение зонда",
+      "t_s": 304.4799999997231,
+      "stage": 0
+    }
+  ],
+  "last_statuses": [
+    {
+      "t": 0.02,
+      "alt": 82,
+      "apo": 82,
+      "peri": -598435,
+      "tta": 0.1,
+      "actual_pitch": 90.0,
+      "target_pitch": 90.0,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 5.12,
+      "alt": 128,
+      "apo": 143,
+      "peri": -598441,
+      "tta": 1.7,
+      "actual_pitch": 89.7,
+      "target_pitch": 90.0,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 10.26,
+      "alt": 261,
+      "apo": 323,
+      "peri": -598446,
+      "tta": 3.6,
+      "actual_pitch": 89.6,
+      "target_pitch": 89.4,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 15.46,
+      "alt": 492,
+      "apo": 644,
+      "peri": -598428,
+      "tta": 5.6,
+      "actual_pitch": 88.6,
+      "target_pitch": 88.1,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 20.68,
+      "alt": 832,
+      "apo": 1131,
+      "peri": -598379,
+      "tta": 7.8,
+      "actual_pitch": 87.1,
+      "target_pitch": 86.8,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 25.84,
+      "alt": 1285,
+      "apo": 1796,
+      "peri": -598292,
+      "tta": 10.3,
+      "actual_pitch": 85.5,
+      "target_pitch": 85.1,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 30.9,
+      "alt": 1851,
+      "apo": 2649,
+      "peri": -598160,
+      "tta": 12.8,
+      "actual_pitch": 83.8,
+      "target_pitch": 83.1,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 35.94,
+      "alt": 2543,
+      "apo": 3719,
+      "peri": -597968,
+      "tta": 15.6,
+      "actual_pitch": 81.7,
+      "target_pitch": 81.3,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 41.12,
+      "alt": 3397,
+      "apo": 5072,
+      "peri": -597692,
+      "tta": 18.7,
+      "actual_pitch": 79.4,
+      "target_pitch": 78.8,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 46.34,
+      "alt": 4413,
+      "apo": 6721,
+      "peri": -597308,
+      "tta": 22.0,
+      "actual_pitch": 77.5,
+      "target_pitch": 77.2,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 51.5,
+      "alt": 5578,
+      "apo": 8661,
+      "peri": -596920,
+      "tta": 25.5,
+      "actual_pitch": 77.8,
+      "target_pitch": 77.2,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 56.52,
+      "alt": 6875,
+      "apo": 10880,
+      "peri": -596554,
+      "tta": 29.2,
+      "actual_pitch": 77.8,
+      "target_pitch": 77.2,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 61.7,
+      "alt": 8372,
+      "apo": 13231,
+      "peri": -596264,
+      "tta": 32.3,
+      "actual_pitch": 77.8,
+      "target_pitch": 77.2,
+      "throttle": 0.58,
+      "stage": 4
+    },
+    {
+      "t": 68.12,
+      "alt": 10387,
+      "apo": 16038,
+      "peri": -595995,
+      "tta": 35.0,
+      "actual_pitch": 77.8,
+      "target_pitch": 63.9,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 73.32,
+      "alt": 12142,
+      "apo": 17107,
+      "peri": -593435,
+      "tta": 33.0,
+      "actual_pitch": -88.1,
+      "target_pitch": 59.7,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 78.5,
+      "alt": 13584,
+      "apo": 18113,
+      "peri": -597596,
+      "tta": 31.4,
+      "actual_pitch": 20.6,
+      "target_pitch": 57.0,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 83.7,
+      "alt": 14759,
+      "apo": 15943,
+      "peri": -597961,
+      "tta": 16.0,
+      "actual_pitch": -9.3,
+      "target_pitch": 54.9,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 88.9,
+      "alt": 15578,
+      "apo": 17663,
+      "peri": -594154,
+      "tta": 21.4,
+      "actual_pitch": 52.3,
+      "target_pitch": 53.3,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 94.08,
+      "alt": 16829,
+      "apo": 21441,
+      "peri": -589667,
+      "tta": 32.3,
+      "actual_pitch": 51.1,
+      "target_pitch": 51.2,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 99.26,
+      "alt": 18556,
+      "apo": 26961,
+      "peri": -583352,
+      "tta": 44.3,
+      "actual_pitch": 48.7,
+      "target_pitch": 48.3,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 104.46,
+      "alt": 20796,
+      "apo": 34813,
+      "peri": -573833,
+      "tta": 58.7,
+      "actual_pitch": 45.0,
+      "target_pitch": 44.4,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 109.7,
+      "alt": 23585,
+      "apo": 45645,
+      "peri": -559405,
+      "tta": 76.4,
+      "actual_pitch": 40.5,
+      "target_pitch": 40.1,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 114.86,
+      "alt": 26858,
+      "apo": 60196,
+      "peri": -537809,
+      "tta": 98.9,
+      "actual_pitch": 35.3,
+      "target_pitch": 35.0,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 119.88,
+      "alt": 30536,
+      "apo": 80029,
+      "peri": -505516,
+      "tta": 129.6,
+      "actual_pitch": 29.8,
+      "target_pitch": 29.1,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 125.04,
+      "alt": 34804,
+      "apo": 111015,
+      "peri": -453501,
+      "tta": 179.6,
+      "actual_pitch": 23.5,
+      "target_pitch": 22.8,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 130.2,
+      "alt": 39269,
+      "apo": 113220,
+      "peri": -448748,
+      "tta": 178.7,
+      "actual_pitch": 11.5,
+      "target_pitch": 16.6,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 135.38,
+      "alt": 43585,
+      "apo": 112230,
+      "peri": -449139,
+      "tta": 172.1,
+      "actual_pitch": -7.3,
+      "target_pitch": 10.5,
+      "throttle": 1.0,
+      "stage": 3
+    },
+    {
+      "t": 142.1,
+      "alt": 48937,
+      "apo": 111887,
+      "peri": -443218,
+      "tta": 166.4,
+      "actual_pitch": 4.6,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 147.3,
+      "alt": 52888,
+      "apo": 111688,
+      "peri": -443540,
+      "tta": 160.8,
+      "actual_pitch": 26.3,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 152.52,
+      "alt": 56714,
+      "apo": 111585,
+      "peri": -443719,
+      "tta": 155.4,
+      "actual_pitch": 26.6,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 157.56,
+      "alt": 60278,
+      "apo": 111533,
+      "peri": -443815,
+      "tta": 150.2,
+      "actual_pitch": 11.1,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 162.58,
+      "alt": 63701,
+      "apo": 111505,
+      "peri": -443871,
+      "tta": 145.1,
+      "actual_pitch": 1.1,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 167.78,
+      "alt": 67117,
+      "apo": 111493,
+      "peri": -443897,
+      "tta": 139.9,
+      "actual_pitch": 0.4,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 172.98,
+      "alt": 70399,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 134.7,
+      "actual_pitch": 0.3,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 178.18,
+      "alt": 73551,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 129.5,
+      "actual_pitch": 0.3,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 183.2,
+      "alt": 76470,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 124.5,
+      "actual_pitch": 0.2,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 188.42,
+      "alt": 79377,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 119.3,
+      "actual_pitch": 0.1,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 193.44,
+      "alt": 82050,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 114.3,
+      "actual_pitch": -0.0,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 198.62,
+      "alt": 84683,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 109.1,
+      "actual_pitch": -0.1,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 203.64,
+      "alt": 87114,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 104.1,
+      "actual_pitch": -0.2,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 208.66,
+      "alt": 89427,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 99.0,
+      "actual_pitch": -0.3,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 213.86,
+      "alt": 91698,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 93.8,
+      "actual_pitch": -0.3,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 218.9,
+      "alt": 93780,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 88.8,
+      "actual_pitch": -0.4,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 224.12,
+      "alt": 95812,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 83.6,
+      "actual_pitch": -0.5,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 229.32,
+      "alt": 97711,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 78.4,
+      "actual_pitch": -0.5,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 234.54,
+      "alt": 99493,
+      "apo": 111491,
+      "peri": -443901,
+      "tta": 73.2,
+      "actual_pitch": -0.5,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 239.58,
+      "alt": 101095,
+      "apo": 111492,
+      "peri": -443902,
+      "tta": 68.1,
+      "actual_pitch": -0.5,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 244.78,
+      "alt": 102626,
+      "apo": 111492,
+      "peri": -443902,
+      "tta": 62.9,
+      "actual_pitch": -0.5,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 249.84,
+      "alt": 103998,
+      "apo": 111492,
+      "peri": -443902,
+      "tta": 57.9,
+      "actual_pitch": -0.5,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 255.06,
+      "alt": 105292,
+      "apo": 111492,
+      "peri": -443902,
+      "tta": 52.6,
+      "actual_pitch": -0.5,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 260.28,
+      "alt": 106463,
+      "apo": 111492,
+      "peri": -443902,
+      "tta": 47.4,
+      "actual_pitch": -0.5,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 265.5,
+      "alt": 107511,
+      "apo": 111492,
+      "peri": -443902,
+      "tta": 42.2,
+      "actual_pitch": -0.5,
+      "target_pitch": 0.0,
+      "throttle": 0.0,
+      "stage": 1
+    },
+    {
+      "t": 270.68,
+      "alt": 108398,
+      "apo": 111274,
+      "peri": -412538,
+      "tta": 37.6,
+      "actual_pitch": -6.6,
+      "target_pitch": -6.1,
+      "throttle": 1.0,
+      "stage": 1
+    },
+    {
+      "t": 275.7,
+      "alt": 109091,
+      "apo": 111216,
+      "peri": -373911,
+      "tta": 34.3,
+      "actual_pitch": -4.0,
+      "target_pitch": -3.6,
+      "throttle": 1.0,
+      "stage": 1
+    },
+    {
+      "t": 280.92,
+      "alt": 109673,
+      "apo": 111295,
+      "peri": -324748,
+      "tta": 32.4,
+      "actual_pitch": -2.4,
+      "target_pitch": -1.9,
+      "throttle": 1.0,
+      "stage": 1
+    },
+    {
+      "t": 286.1,
+      "alt": 110140,
+      "apo": 111447,
+      "peri": -264087,
+      "tta": 32.3,
+      "actual_pitch": -2.1,
+      "target_pitch": -1.6,
+      "throttle": 1.0,
+      "stage": 1
+    },
+    {
+      "t": 291.3,
+      "alt": 110518,
+      "apo": 111648,
+      "peri": -187025,
+      "tta": 34.9,
+      "actual_pitch": -2.8,
+      "target_pitch": -3.3,
+      "throttle": 1.0,
+      "stage": 1
+    },
+    {
+      "t": 296.52,
+      "alt": 110809,
+      "apo": 111744,
+      "peri": -86890,
+      "tta": 40.7,
+      "actual_pitch": -7.0,
+      "target_pitch": -7.5,
+      "throttle": 1.0,
+      "stage": 1
+    },
+    {
+      "t": 301.72,
+      "alt": 110986,
+      "apo": 111736,
+      "peri": 45815,
+      "tta": 66.7,
+      "actual_pitch": -8.5,
+      "target_pitch": -9.0,
+      "throttle": 1.0,
+      "stage": 1
+    }
+  ]
+}

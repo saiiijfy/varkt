@@ -1,0 +1,40 @@
+{
+  "source": "KSP 1 / kRPC",
+  "vessel": "H-IIA F26 Hayabusa2",
+  "samples": 1273,
+  "flight_samples": 1250,
+  "duration_s": 316.639999999712,
+  "final_apo_m": 112007.36822818452,
+  "final_peri_m": 79114.91730088554,
+  "final_altitude_m": 111240.43921888864,
+  "final_speed_m_s": 2203.061392354643,
+  "final_situation": "orbiting",
+  "max_altitude_m": 111240.43921888864,
+  "initial_mass_kg": 88458.46875,
+  "final_mass_kg": 596.0,
+  "final_thrust_n": 0.0,
+  "stage_events": [
+    {
+      "name": "Сброс ускорителей",
+      "t_s": 66.77999999993926,
+      "mass_delta_kg": -3268.6796875
+    },
+    {
+      "name": "Сброс обтекателя",
+      "t_s": 139.05999999987353,
+      "mass_delta_kg": -574.970703125
+    },
+    {
+      "name": "Разделение ступеней",
+      "t_s": 140.81999999987192,
+      "mass_delta_kg": -12273.111328125
+    },
+    {
+      "name": "Отделение зонда",
+      "t_s": 304.0199999997235,
+      "mass_delta_kg": -8740.3349609375
+    }
+  ],
+  "outcome": "orbit_above_atmosphere",
+  "orbit_verified": true
+}

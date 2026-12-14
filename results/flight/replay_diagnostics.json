@@ -1,0 +1,98 @@
+{
+  "errors": {
+    "constant_area": {
+      "height_m": {
+        "bias": 11830.498382142861,
+        "rmse": 16180.677518294073,
+        "max_abs": 34937.51957357838,
+        "last": 34937.51957357838
+      },
+      "speed_m_s": {
+        "bias": 50.30869905922546,
+        "rmse": 62.712261924182314,
+        "max_abs": 98.72003517208191,
+        "last": -9.801066337491648
+      }
+    },
+    "logged_parallel": {
+      "height_m": {
+        "bias": 680.0546810588011,
+        "rmse": 1053.2328922331449,
+        "max_abs": 2449.149159801891,
+        "last": 2449.149159801891
+      },
+      "speed_m_s": {
+        "bias": 1.5630268506341285,
+        "rmse": 3.0601032957013996,
+        "max_abs": 7.109152997777983,
+        "last": -4.665281384854552
+      }
+    },
+    "logged_vector": {
+      "height_m": {
+        "bias": 214.02484518044201,
+        "rmse": 356.3447180990876,
+        "max_abs": 911.0308997448301,
+        "last": 911.0308997448301
+      },
+      "speed_m_s": {
+        "bias": 2.11165988590665,
+        "rmse": 2.768941115732879,
+        "max_abs": 4.66617874739336,
+        "last": 1.013978938316086
+      }
+    }
+  },
+  "stages": [
+    {
+      "stage": 4,
+      "n": 262,
+      "fit_count": 213,
+      "diagnostic_area_m2": 13.315975458572881,
+      "max_q_pa": 19222.608316493057,
+      "max_transverse_n": 30061.39891804233
+    },
+    {
+      "stage": 3,
+      "n": 286,
+      "fit_count": 259,
+      "diagnostic_area_m2": 23.623005275148714,
+      "max_q_pa": 15924.93254071418,
+      "max_transverse_n": 552284.039521324
+    },
+    {
+      "stage": 2,
+      "n": 7,
+      "fit_count": 0,
+      "diagnostic_area_m2": null,
+      "max_q_pa": 421.4130834753571,
+      "max_transverse_n": 4948.1130793495295
+    },
+    {
+      "stage": 1,
+      "n": 645,
+      "fit_count": 0,
+      "diagnostic_area_m2": null,
+      "max_q_pa": 337.2256572005974,
+      "max_transverse_n": 149.7429862827845
+    },
+    {
+      "stage": 0,
+      "n": 51,
+      "fit_count": 0,
+      "diagnostic_area_m2": null,
+      "max_q_pa": 0.0,
+      "max_transverse_n": 1.2512556311875148e-05
+    }
+  ],
+  "max_q_pa": 19222.608316493057,
+  "max_q_t_s": 58.01999999994723,
+  "max_q_height_m": 7271.004417610704,
+  "max_transverse_force_n": 552284.039521324,
+  "max_transverse_t_s": 71.91999999993459,
+  "time_base": "first in-flight sample",
+  "stage_max_bracket_s": 0.23999999999978172,
+  "max_rpc_span_s": 0.33999999999969077,
+  "total_thrust_impulse_ns": 174165773.50359157,
+  "thrust_dv_m_s": 4309.281883069709
+}

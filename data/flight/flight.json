@@ -1,0 +1,14 @@
+{
+  "source": "KSP 1 / kRPC",
+  "body": "Kerbin",
+  "vessel": "H-IIA F26 Hayabusa2",
+  "radius_m": 600000.0,
+  "mu_m3_s2": 3531599999999.9995,
+  "omega_rad_s": [
+    0.0,
+    -0.00029157090055980246,
+    -0.0
+  ],
+  "frame": "Kerbin non-rotating",
+  "requested_period_s": 0.25
+}

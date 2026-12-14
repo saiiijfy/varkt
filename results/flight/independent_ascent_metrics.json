@@ -1,0 +1,56 @@
+{
+  "duration_s": 29.879999999972824,
+  "samples": 117,
+  "calibration_samples": 0,
+  "holdout_samples": 79,
+  "initial_mass_kg": 88458.46875,
+  "initial_height_m": 81.50851145735942,
+  "initial_thrust_n": 1116423.2288128354,
+  "steady_mass_flow_kg_s": 469.72733939758314,
+  "impulse_ns": 33635574.69496424,
+  "thrust_dv_m_s": 414.18396258722623,
+  "errors": {
+    "height_m": {
+      "bias": -28.72492086261222,
+      "rmse": 31.9954766537668,
+      "max_abs": 59.16863540536724,
+      "last": -59.16863540536724
+    },
+    "speed_m_s": {
+      "bias": 1.1252060537197788,
+      "rmse": 1.14967831365434,
+      "max_abs": 1.748040052187548,
+      "last": 0.8181114957008333
+    },
+    "mass_kg": {
+      "bias": 204.5179424464238,
+      "rmse": 204.64180821261863,
+      "max_abs": 209.87626171422016,
+      "last": 209.86741131298186
+    },
+    "thrust_n": {
+      "bias": -1663.7157254630429,
+      "rmse": 1794.0673035881991,
+      "max_abs": 2819.105903793592,
+      "last": -2819.105903793592
+    }
+  },
+  "sensitivity_at_end": {
+    "thrust_minus_two_pct": {
+      "height_m": -120.77146541525144,
+      "speed_m_s": -5.359070417469496
+    },
+    "thrust_plus_two_pct": {
+      "height_m": 120.55474132997915,
+      "speed_m_s": 5.53874636783587
+    },
+    "area_minus_thirty_pct": {
+      "height_m": 15.303497130866162,
+      "speed_m_s": 1.3438195673090547
+    },
+    "area_plus_thirty_pct": {
+      "height_m": -14.849761180579662,
+      "speed_m_s": -1.274368830455785
+    }
+  }
+}

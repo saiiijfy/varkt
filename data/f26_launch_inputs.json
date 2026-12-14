@@ -1,0 +1,20 @@
+{
+  "vessel": "H-IIA F26 Hayabusa2",
+  "duration_s": 30,
+  "step_s": 0.1,
+  "drag_area_m2": 10.0,
+  "turn_begin_m": 160.0,
+  "turn_end_m": 48000.0,
+  "minimum_pitch_deg": 77.0,
+  "engines": [
+    {"name": "Mainsail", "count": 1, "throttle": 0.58, "vacuum_thrust_n": 1500000, "vacuum_isp_s": 310, "sea_level_isp_s": 285},
+    {"name": "BACC", "count": 2, "throttle": 0.63, "vacuum_thrust_n": 300000, "vacuum_isp_s": 210, "sea_level_isp_s": 175, "solid_fuel_kg_per_engine": 6150}
+  ],
+  "pressure_reference_pa": 101325,
+  "sources": {
+    "engine_specs": "KSP 1.12.5 Squad/Parts/Engine/liquidEngineMainsail_v2 and solidBoosterBACC configs",
+    "throttle_and_pitch": "KSP/fly_f26.py and KSP/H-IIA_F26_Hayabusa2.craft",
+    "drag_area": "Scenario adopted before the calculation, without fitting to flight data",
+    "atmosphere": "Stationary altitude profile from kRPC, sampled independently of vessel motion"
+  }
+}

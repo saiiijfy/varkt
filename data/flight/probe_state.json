@@ -1,0 +1,17 @@
+{
+  "vessel": "H-IIA F26 Hayabusa2",
+  "situation": "orbiting",
+  "stage": 0,
+  "panels_deployed": [
+    true,
+    true
+  ],
+  "parts": [
+    "probeCoreOcto.v2",
+    "commDish",
+    "xenonTank",
+    "ionEngine",
+    "solarPanels2",
+    "solarPanels2"
+  ]
+}

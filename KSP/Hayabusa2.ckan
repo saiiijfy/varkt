@@ -1,0 +1,13 @@
+{
+  "spec_version": "v1.6",
+  "identifier": "Hayabusa2-Kerbin",
+  "name": "Hayabusa2 Kerbin",
+  "abstract": "Профиль телеметрии для учебного демонстратора Hayabusa2 в KSP 1.",
+  "author": "Hayabusa2 project",
+  "version": "1.0.0",
+  "license": "unknown",
+  "kind": "metapackage",
+  "depends": [
+    {"name": "kRPC", "version": "v0.8.0"}
+  ]
+}
