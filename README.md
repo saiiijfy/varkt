@@ -29,9 +29,12 @@
 | `data/flight/probe_state.json` | Фиксирует состояние зонда и солнечных панелей после отделения. |
 | `results/flight/independent_ascent.*`, `independent_ascent_metrics.json` | Показывают независимый прогноз и его ошибки. |
 | `results/flight/flight_30s_*` | Содержат сравнение начального подъёма, метрики и график сил. |
+| `results/flight/flight_inputs_comparison.*`, `flight_inputs_comparison_metrics.json` | Сравнивают ускорение, массу, расход, тягу, скоростной напор и тяговую Δv в независимом прогнозе и KSP. |
+| `results/flight/dynamic_pressure_comparison.png` | Сопоставляет скоростной напор по телеметрии и по скорости из реконструкции при плотности KSP. |
+| `results/flight/fullflight_comparison.png` | Сопоставляет высоту, скорость и апсиды по KSP и реконструкции. |
 | `results/flight/fullflight_errors.png`, `replay_diagnostics.*` | Показывают ошибки расчёта полного полёта. |
 | `results/flight/flight_loads.*`, `flight_summary.json` | Содержат ускорение, тягу, расход, импульс, Δv, стадии и итоговую орбиту. |
-| `results/flight/trajectory_krpc.png` | Показывает трёхмерную траекторию. |
+| `results/flight/trajectory_krpc.png` | Сопоставляет измеренную траекторию и реконструкцию с измеренными силами. |
 | `results/flight/craft_diagram.png`, `program_architecture.png` | Показывают устройство ракеты и обмен данными между KSP и Python. |
 | `results/flight/launch_sequence_*.png` | Показывают последовательность стадий запуска. |
 | `results/flight/Сравнение_Python_KSP.png` | Сравнивает значения на 29,88 с и RMSE на участке 10–30 с. |

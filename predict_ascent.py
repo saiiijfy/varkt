@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 from analysis_utils import axes_for, BLUE, ORANGE, GRAY, metrics, save, write_csv
+from flight_loads import centered_derivative, integrate_trapezoid
 from model import G0, rk4
 from replay import columns
 
@@ -65,7 +66,47 @@ def integrate(times, launch, body, atmosphere, pad, *, thrust_factor=1., drag_ar
     return dict(height_m=np.linalg.norm(states[:, :3], axis=1)-radius,
                 speed_m_s=np.linalg.norm(states[:, 3:6], axis=1),
                 mass_kg=states[:, 6], impulse_ns=states[:, 7], thrust_dv_m_s=states[:, 8],
-                thrust_n=np.array(thrust), air_speed_m_s=np.array(air), pitch_deg=np.array(pitch))
+                thrust_n=np.array(thrust), air_speed_m_s=np.array(air),
+                mass_flow_kg_s=np.full(len(times), flow.sum()), pitch_deg=np.array(pitch))
+
+
+def compare_inputs(t, data, predicted, actual, atmosphere, output):
+    density = np.interp(predicted['height_m'], atmosphere['height_m'],
+                        atmosphere['density_kg_m3'])
+    air = columns(data, 'v_air')
+    measured = (
+        centered_derivative(t, actual['speed_m_s']), data['mass_kg'] / 1000,
+        data['flow_kg_s'], data['thrust_n'] / 1000,
+        data['density_kg_m3'] * np.sum(air**2, axis=1) / 2000,
+        integrate_trapezoid(t, data['thrust_n'] / data['mass_kg']),
+    )
+    computed = (
+        centered_derivative(t, predicted['speed_m_s']), predicted['mass_kg'] / 1000,
+        predicted['mass_flow_kg_s'], predicted['thrust_n'] / 1000,
+        density * predicted['air_speed_m_s']**2 / 2000, predicted['thrust_dv_m_s'],
+    )
+    labels = ('Ускорение, м/с²', 'Масса, т', 'Расход, кг/с',
+              'Тяга, кН', 'Динамическое давление, кПа', r'Тяговая $\Delta v$, м/с')
+    keys = ('accel_m_s2', 'mass_t', 'flow_kg_s', 'thrust_kn', 'q_kpa', 'thrust_dv_m_s')
+    fig, axes = axes_for('Первые 30 секунд: независимый прогноз и KSP', 2, 3)
+    fig.set_size_inches(12.4, 6.0)
+    errors = {}
+    fields = {'elapsed_s': t}
+    for ax, label, key, observed, modeled in zip(
+            axes.flat, labels, keys, measured, computed, strict=True):
+        ax.plot(t, observed, color=ORANGE, linewidth=2, label='Телеметрия KSP')
+        ax.plot(t, modeled, color=BLUE, linestyle='--', label='Прогноз Python')
+        ax.set_ylabel(label)
+        fields[f'ksp_{key}'] = observed
+        fields[f'prediction_{key}'] = modeled
+        errors[key] = metrics((modeled-observed)[t > 10])
+    axes.flat[0].legend(fontsize=8, loc='best')
+    for ax in axes[-3:]:
+        ax.set_xlabel('От первого отсчёта в полёте, с')
+    save(fig, output/'flight_inputs_comparison')
+    write_csv(output/'flight_inputs_comparison.csv', fields)
+    (output/'flight_inputs_comparison_metrics.json').write_text(
+        json.dumps(errors, indent=2), encoding='utf-8')
 
 
 def run(csv, inputs, atmosphere_path, output):
@@ -133,6 +174,7 @@ def run(csv, inputs, atmosphere_path, output):
     axes[0].legend(fontsize=8)
     axes[2].legend(fontsize=8)
     save(fig,output/'independent_ascent')
+    compare_inputs(times, observed, pred, actual, atmosphere, output)
     print(json.dumps(summary,indent=2))
 
 

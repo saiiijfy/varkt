@@ -71,7 +71,7 @@ def run(csv, output):
         elapsed_s=t, stage=data['stage'], dynamic_pressure_pa=pressure,parallel_drag_n=drag,
         perpendicular_force_n=np.linalg.norm(transverse,axis=1),force_angle_deg=angle,
         **{f'{name}_{key}_error': pred[key]-actual[key] for name,pred in models.items() for key in actual}))
-    labels=['Постоянное CᴅA','Измеренная продольная сила','Полный вектор силы KSP']
+    labels=['Постоянное $C_D A$','Измеренная продольная сила','Полный вектор силы KSP']
     colors=[BLUE,ORANGE,'#5b7055']
 
     fig,axes = axes_for('Полный полёт • влияние аэродинамической модели',2,1)
@@ -99,6 +99,42 @@ def run(csv, output):
                          rotation=90,ha='right',va='top',fontsize=8)
     axes[1].set_xlabel('От первого отсчёта в полёте, с')
     save(fig,output/'fullflight_errors')
+    fig, axes = axes_for('Полный полёт: реконструкция и телеметрия KSP', 3, 2)
+    fig.set_size_inches(12.1, 8.3)
+    reference = (actual['height_m']/1000, actual['speed_m_s'],
+                 data['mass_kg']/1000, data['thrust_n']/1000,
+                 data['apo_m']/1000, data['peri_m']/1000)
+    reconstructed = models['logged_vector']
+    modeled = (reconstructed['height_m']/1000, reconstructed['speed_m_s'],
+               None, None, reconstructed['apo_m']/1000, reconstructed['peri_m']/1000)
+    labels = ('Высота, км', 'Орбитальная скорость, м/с', 'Масса, т (вход)',
+              'Тяга, кН (вход)', 'Апоцентр, км', 'Перицентр, км')
+    for ax, label, observed, predicted in zip(axes, labels, reference, modeled, strict=True):
+        ax.plot(t, observed, color=ORANGE, linewidth=2, label='Телеметрия KSP')
+        if predicted is not None:
+            ax.plot(t, predicted, color=BLUE, linestyle='--', label='Реконструкция, силы KSP')
+        for event in event_brackets:
+            ax.axvline(event['time_s'], color=GRAY, alpha=.25, linewidth=.6)
+        ax.set_ylabel(label)
+    axes[0].legend(fontsize=8, loc='upper left')
+    for ax in axes[-2:]:
+        ax.set_xlabel('От первого отсчёта в полёте, с')
+    save(fig, output/'fullflight_comparison')
+    fig, axes = axes_for('Динамическое давление: реконструкция и KSP', 1, 1)
+    ax = axes.flat[0]
+    shown = t <= 120
+    reconstructed_q = .5 * data['density_kg_m3'] * models['logged_vector']['speed_air_m_s']**2
+    ax.plot(t[shown], pressure[shown]/1000, color=ORANGE, linewidth=2,
+            label='Расчёт по скорости и плотности KSP')
+    ax.plot(t[shown], reconstructed_q[shown]/1000, color=BLUE, linestyle='--',
+            label='Скорость из реконструкции, плотность KSP')
+    ax.scatter(t[idx], pressure[idx]/1000, color=ORANGE, zorder=4)
+    ax.annotate(f'{t[idx]:.2f} с, {pressure[idx]/1000:.2f} кПа'.replace('.', ','),
+                (t[idx], pressure[idx]/1000), xytext=(12,-17),
+                textcoords='offset points', fontsize=9)
+    ax.set(xlabel='От первого отсчёта в полёте, с', ylabel='Динамическое давление, кПа')
+    ax.legend(fontsize=8)
+    save(fig, output/'dynamic_pressure_comparison')
     print(json.dumps(summary,indent=2))
 
 

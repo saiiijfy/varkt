@@ -59,7 +59,7 @@ def calculate(data, meta, area, measured_aero=False):
     air = states[:, 3:6] - np.cross(omega, states[:, :3])
     air_speed = np.linalg.norm(air, axis=1)
     orbits = np.array([apsides(s[:3], s[3:6], mu, radius) for s in states])
-    return dict(height_m=heights, speed_m_s=speed, speed_air_m_s=air_speed,
+    return dict(position_m=states[:, :3], height_m=heights, speed_m_s=speed, speed_air_m_s=air_speed,
                 peri_m=orbits[:, 0], apo_m=orbits[:, 1], dv_m_s=states[:, 6],
                 path_m=states[:, 7], events=events)
 

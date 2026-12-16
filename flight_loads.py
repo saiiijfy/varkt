@@ -5,7 +5,7 @@ import json
 
 import numpy as np
 from analysis_utils import axes_for, BLUE, ORANGE, GRAY, save, write_csv
-from replay import columns
+from replay import calculate, columns
 
 
 def integrate_trapezoid(t, values):
@@ -61,6 +61,9 @@ def run(csv, events_path, output):
     output.mkdir(parents=True,exist_ok=True)
     metadata = json.loads(csv.with_suffix('.json').read_text(encoding='utf-8'))
     summarize_flight(rows, data, t, mass, thrust, speed, metadata, config, output)
+    reconstructed = calculate(data, metadata, area=0., measured_aero=True)
+    modeled_acceleration = centered_derivative(t, reconstructed['speed_m_s'])
+    fields['reconstructed_acceleration_m_s2'] = modeled_acceleration
     write_csv(output/'flight_loads.csv', fields)
     fig,axes = axes_for('Ускорение и работа двигателей H-IIA F26',3,2)
     panels = [
@@ -77,7 +80,10 @@ def run(csv, events_path, output):
         for event in config['events']:
             if event['stage'] in (3,2,1,0) and 'включение' not in event['name'].lower():
                 ax.axvline(event['t_s'],color=ORANGE,alpha=.5,lw=.9)
-    axes[0].plot(t,thrust_acceleration,color=GRAY,lw=1.,ls='--',label='Тяга / масса')
+    axes[0].lines[0].set_label('Изменение скорости KSP')
+    axes[0].plot(t, modeled_acceleration, color=ORANGE, lw=1.2, ls='--',
+                 label='Реконструкция, силы KSP')
+    axes[0].plot(t,thrust_acceleration,color=GRAY,lw=1.,ls=':',label='Тяга / масса')
     axes[0].legend(fontsize=8)
     for ax in axes[-2:]:
         ax.set_xlabel('От отрыва, с')
