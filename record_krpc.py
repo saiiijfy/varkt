@@ -16,6 +16,7 @@ FIELDS = ['ut_s', 'rpc_span_s', 'stage', 'situation', 'mass_kg', 'altitude_m',
 FIELDS += [f'{name}_{axis}' for name in VECTOR_NAMES for axis in 'xyz']
 
 
+# Записывает телеметрию KSP в CSV, а параметры Кербина и системы отсчёта — в JSON.
 def record(path, seconds, period):
     with krpc.connect(name='Hayabusa2 Kerbin telemetry', address='127.0.0.1') as conn:
         sc = conn.space_center
@@ -25,6 +26,7 @@ def record(path, seconds, period):
         body = vessel.orbit.body
         if body.name != 'Kerbin':
             raise RuntimeError('Регистратор предназначен только для игрового Кербина')
+        # Положение, скорость и силы записываем в невращающихся осях с началом в центре Кербина.
         frame = body.non_rotating_reference_frame
         rotating = body.reference_frame
         flight = vessel.flight(frame)
@@ -59,11 +61,13 @@ def record(path, seconds, period):
                 orbit = vessel.orbit
                 position = vessel.position(frame)
                 velocity = vessel.velocity(frame)
+                # Берём скорость в системе, вращающейся с Кербином, и поворачиваем её компоненты в общие оси.
                 air_relative = sc.transform_direction(vessel.velocity(rotating), rotating, frame)
                 aero = flight.aerodynamic_force
                 thrust = np.zeros(3)
                 total_thrust = 0.
                 flow = 0.
+                # Складываем тягу сопел как векторы. Расход оцениваем по тяге и удельному импульсу.
                 for engine in vessel.parts.engines:
                     engine_thrust = engine.thrust
                     if engine_thrust <= 0:
@@ -81,6 +85,7 @@ def record(path, seconds, period):
                            np.linalg.norm(air_relative)]
                 end = sc.ut
 
+                # Пропускаем повтор времени и отсчёт, внутри которого сменилась стадия.
                 if end > previous and stage == vessel.control.current_stage:
                     writer.writerow([end, end-start, *scalars, *position, *velocity,
                                      *air_relative, *thrust, *aero])

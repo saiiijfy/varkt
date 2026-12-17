@@ -13,9 +13,11 @@ out.mkdir(parents=True,exist_ok=True)
 flight=Path('data/flight/flight.csv')
 events=flight.with_name('flight_events.json')
 
+# Выполняет скрипт анализа тем же Python и останавливается при ошибке.
 def run(*items):
     subprocess.run([sys.executable,*map(str,items)],check=True,cwd=ROOT)
 
+# Сначала проверяем тесты, затем строим графики из сохранённого журнала.
 with (out/'tests.txt').open('w',encoding='utf-8') as tests:
     subprocess.run([sys.executable,'-m','unittest','-v'],cwd=ROOT,
                    stdout=tests,stderr=subprocess.STDOUT,check=True)

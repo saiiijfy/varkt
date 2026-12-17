@@ -16,6 +16,7 @@ options = parser.parse_args()
 out = options.out.resolve()
 out.mkdir(parents=True, exist_ok=True)
 
+# Подключаемся к KSP и проверяем аппарат, небесное тело и стартовую стадию.
 with krpc.connect(name='Hayabusa2 KSP-only flight control', address='127.0.0.1') as connection:
     sc = connection.space_center
     vessel = sc.active_vessel
@@ -44,6 +45,7 @@ with krpc.connect(name='Hayabusa2 KSP-only flight control', address='127.0.0.1')
     sc.camera.heading = 45.
     sc.camera.pitch = 3.
     control.sas = False
+    # Задаём наклон и курс в местной системе, связанной с поверхностью.
     attitude.reference_frame = vessel.surface_reference_frame
     attitude.target_pitch_and_heading(90., 90.)
     attitude.engaged = True
@@ -91,6 +93,7 @@ with krpc.connect(name='Hayabusa2 KSP-only flight control', address='127.0.0.1')
             if met > 10 and (h < 28 or vessel.situation == VesselSituation.splashed):
                 outcome = 'ended_at_surface'
                 break
+            # Сбрасываем ускорители после выработки их топлива.
             if met > 10 and not boosters_separated and not any(e.has_fuel for e in boosters):
                 control.activate_next_stage()
                 boosters_separated = True
@@ -98,12 +101,14 @@ with krpc.connect(name='Hayabusa2 KSP-only flight control', address='127.0.0.1')
                 print('BOOSTERS JETTISON', met, flush=True)
                 time.sleep(.65)
                 sc.screenshot(str(out / '04a_booster_drop.png'))
+            # Следим за высотой для сброса обтекателя.
             if boosters_separated and not dumped_fairing and h > 46500:
                 control.activate_next_stage()
                 dumped_fairing = True
                 events.append({'name':'Сброс обтекателя','t_s':met,'stage':2})
                 time.sleep(1.0)
                 sc.screenshot(str(out / '05_fairing.png'))
+            # После выработки топлива отделяем первую ступень и запускаем вторую.
             if dumped_fairing and not staged and not any(e.has_fuel for e in launch_engines):
                 control.activate_next_stage()
                 staged = True
@@ -114,6 +119,7 @@ with krpc.connect(name='Hayabusa2 KSP-only flight control', address='127.0.0.1')
             if staged and not any(e.has_fuel for e in vacuum_engines):
                 outcome = 'fuel_exhausted'
                 break
+            # После подъёма апоцентра переходим к полёту с выключенной тягой.
             if staged and a >= 88000 and not coast:
                 coast = True
                 sc.screenshot(str(out / '07_coast.png'))
@@ -121,6 +127,7 @@ with krpc.connect(name='Hayabusa2 KSP-only flight control', address='127.0.0.1')
                 orbit_burn = True
                 events.append({'name':'Повторное включение второй ступени','t_s':met,'stage':1})
                 print('CIRCULARIZATION',met, flush=True)
+            # У апоцентра вторым включением двигателя поднимаем перицентр.
             if orbit_burn:
                 pitch = min(16., max(-9., (30 - eta) * .75))
                 throttle = min(1., max(.08, (83000.-p)/19000.))
@@ -130,6 +137,7 @@ with krpc.connect(name='Hayabusa2 KSP-only flight control', address='127.0.0.1')
             elif coast:
                 pitch, throttle = 0., 0.
             else:
+                # При подъёме уменьшаем угол наклона по мере роста высоты.
                 fraction = max(0., min(1., (h-160.)/(options.turn_end-160.)))
                 pitch = 90. - 86.*fraction**.75
                 if not boosters_separated:
@@ -155,6 +163,7 @@ with krpc.connect(name='Hayabusa2 KSP-only flight control', address='127.0.0.1')
                 indent=2, allow_nan=False))
     time.sleep(1)
     sc.screenshot(str(out / '08_end_flight.png'))
+    # После выхода на орбиту отделяем зонд и раскрываем солнечные панели.
     if outcome == 'orbit_above_atmosphere':
         sc.save('H-IIA_F26_Orbit')
         control.activate_next_stage()

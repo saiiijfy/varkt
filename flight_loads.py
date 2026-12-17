@@ -8,10 +8,12 @@ from analysis_utils import axes_for, BLUE, ORANGE, GRAY, save, write_csv
 from replay import calculate, columns
 
 
+# Вычисляет накопленный интеграл методом трапеций на сетке времени KSP.
 def integrate_trapezoid(t, values):
     return np.r_[0., np.cumsum(np.diff(t)*(values[1:]+values[:-1])/2.)]
 
 
+# Оценивает производную по центрированному окну, сокращая его у краёв ряда.
 def centered_derivative(t, values, half_window_s=.5):
     """Difference over 1 s with shortened windows at the ends."""
     low = np.maximum(t[0],t-half_window_s)
@@ -19,6 +21,7 @@ def centered_derivative(t, values, half_window_s=.5):
     return (np.interp(high,t,values)-np.interp(low,t,values))/(high-low)
 
 
+# Сохраняет скачки массы по стадиям и проверяет итоговую орбиту.
 def summarize_flight(rows, data, t, mass, thrust, velocity, metadata, events, output):
     stage_changes = np.flatnonzero(data['stage'][1:] != data['stage'][:-1]) + 1
     stage_events = []
@@ -39,6 +42,7 @@ def summarize_flight(rows, data, t, mass, thrust, velocity, metadata, events, ou
     (output/'flight_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
 
 
+# Строит графики нагрузок и записывает параметры полного запуска.
 def run(csv, events_path, output):
     rows = np.genfromtxt(csv,names=True,delimiter=',',dtype=None,encoding='utf-8')
     config = json.loads(events_path.read_text(encoding='utf-8'))
@@ -48,8 +52,10 @@ def run(csv, events_path, output):
     thrust = data['thrust_n']
     mass = data['mass_kg']
     speed = np.linalg.norm(columns(data,'v'),axis=1)
+    # Сравниваем изменение модуля скорости с тяговым ускорением T/m.
     acceleration = centered_derivative(t,speed)
     thrust_acceleration = thrust/mass
+    # Интеграл T/m даёт тяговую Δv, а интеграл T — импульс тяги.
     delta_v = integrate_trapezoid(t,thrust_acceleration)
     impulse = integrate_trapezoid(t,thrust)
     fields = {

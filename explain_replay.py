@@ -8,6 +8,7 @@ from analysis_utils import axes_for, BLUE, ORANGE, GRAY, metrics, save, write_cs
 from replay import calculate, columns
 
 
+# Разделяет аэродинамическую силу на продольную и поперечную составляющие.
 def drag_components(aero, air):
     speed = np.linalg.norm(air, axis=1)
     unit = np.divide(air, speed[:, None], out=np.zeros_like(air), where=speed[:, None] > 1e-8)
@@ -16,6 +17,7 @@ def drag_components(aero, air):
     return parallel, aero-parallel, -projection
 
 
+# Проверяет, как описание аэродинамики меняет ошибки реконструкции полного полёта.
 def run(csv, output):
     meta = json.loads(csv.with_suffix('.json').read_text(encoding='utf-8'))
     rows = np.genfromtxt(csv,names=True,delimiter=',',dtype=None,encoding='utf-8')
@@ -33,6 +35,7 @@ def run(csv, output):
     position = columns(data,'r')
     actual = dict(height_m=np.linalg.norm(position,axis=1)-meta['radius_m'],
                   speed_m_s=np.linalg.norm(columns(data,'v'),axis=1))
+    # Три расчёта используют одинаковые массу и тягу. Меняется только аэродинамическая сила.
     models = {
        'constant_area': calculate(data,meta,area),
        'logged_parallel': calculate(longitudinal,meta,area,measured_aero=True),
@@ -99,6 +102,7 @@ def run(csv, output):
                          rotation=90,ha='right',va='top',fontsize=8)
     axes[1].set_xlabel('От первого отсчёта в полёте, с')
     save(fig,output/'fullflight_errors')
+    # На графиках полного полёта масса и тяга показаны как измеренные входы.
     fig, axes = axes_for('Полный полёт: реконструкция и телеметрия KSP', 3, 2)
     fig.set_size_inches(12.1, 8.3)
     reference = (actual['height_m']/1000, actual['speed_m_s'],

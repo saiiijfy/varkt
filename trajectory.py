@@ -10,6 +10,7 @@ from analysis_utils import BLUE, ORANGE, save
 from replay import calculate, columns
 
 
+# Читает телеметрию, начиная с первого полётного отсчёта.
 def airborne_data(path):
     data = np.genfromtxt(path, names=True, delimiter=',', dtype=None, encoding='utf-8')
     data = np.atleast_1d(data)
@@ -21,6 +22,7 @@ def airborne_data(path):
     return data
 
 
+# Возвращает время и координаты KSP в невращающейся системе Кербина.
 def recorded_path(path):
     data = airborne_data(path)
     xyz = columns(data, 'r')
@@ -30,6 +32,7 @@ def recorded_path(path):
     )
 
 
+# Накладывает траекторию из телеметрии и реконструкцию Python на одни 3D-оси.
 def run(path, out):
     elapsed, xyz, (subtitle, labels) = recorded_path(path)
     if len(elapsed) < 2:

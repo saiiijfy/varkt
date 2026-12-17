@@ -3,10 +3,12 @@ import numpy as np
 from model import rk4, apsides
 
 
+# Собирает координаты x, y, z в вектор для каждой строки телеметрии.
 def columns(data, prefix):
     return np.column_stack([data[f'{prefix}_{axis}'] for axis in 'xyz'])
 
 
+# Восстанавливает траекторию по журналу массы, тяги и аэродинамики KSP.
 def calculate(data, meta, area, measured_aero=False):
     radius, mu = meta['radius_m'], meta['mu_m3_s2']
     t = data['ut_s'] - data['ut_s'][0]
@@ -33,8 +35,10 @@ def calculate(data, meta, area, measured_aero=False):
                            'stage_before': int(data['stage'][i]),
                            'stage_after': int(data['stage'][i+1])})
 
+        # При разделении не растягиваем скачок массы и сил на весь интервал.
         j = i if event else i + 1
 
+        # Интерполирует входы и вычисляет правую часть ОДУ между отсчётами.
         def rhs(instant, y):
             fraction = (instant - start) / dt
             m = (1 - fraction) * mass[i] + fraction * mass[j]
@@ -48,6 +52,7 @@ def calculate(data, meta, area, measured_aero=False):
             air_speed = np.linalg.norm(air)
             force = ((1 - fraction) * aero[i] + fraction * aero[j] if measured_aero
                      else -0.5 * rho * area * air_speed * air)
+            # Вектор тяготения направлен к центру. Куб нормы даёт модуль μ / r².
             acceleration = (u + force) / m - mu * r / r_norm**3
             return np.r_[v, acceleration, np.linalg.norm(u) / m, air_speed]
 

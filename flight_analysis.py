@@ -8,6 +8,7 @@ from analysis_utils import BLUE, GRAY, ORANGE, axes_for, metrics, save, write_cs
 from replay import calculate, columns
 
 
+# Подбирает эффективную площадь сопротивления и сравнивает модели с KSP.
 def run(path, out, seconds):
     rows = np.genfromtxt(path, names=True, delimiter=',', dtype=None, encoding='utf-8')
     metadata = json.loads(path.with_suffix('.json').read_text(encoding='utf-8'))
@@ -24,11 +25,13 @@ def run(path, out, seconds):
     air = columns(segment, 'v_air')
     aeroforce = columns(segment, 'aero')
     v_air = np.linalg.norm(air, axis=1)
+    # Выделяем составляющую аэродинамической силы против движения относительно воздуха.
     drag_along_air = -np.sum(aeroforce * air, axis=1) / np.maximum(v_air, 1e-8)
     q = .5 * segment['density_kg_m3'] * v_air**2
     fit = (t <= 10.) & (v_air > 15.)
     if np.count_nonzero(fit) < 3:
         raise ValueError('Мало точек для оценки сопротивления')
+    # Оцениваем C_D A по зависимости D = q C_D A на первых 10 с при скорости выше 15 м/с.
     area = max(0., float(np.dot(q[fit], drag_along_air[fit]) / np.dot(q[fit], q[fit])))
     actual = dict(height_m=np.linalg.norm(position, axis=1)-metadata['radius_m'],
                   speed_m_s=np.linalg.norm(velocity, axis=1))
@@ -37,6 +40,7 @@ def run(path, out, seconds):
         ('calibrated_area', f'Оценка {area:.2f} м²', BLUE, calculate(segment, metadata, area)),
         ('logged_aero', 'Сила из KSP', '#73558A', calculate(segment, metadata, area, measured_aero=True)),
     ]
+    # Проверяем качество после 10 с на точках, не участвовавших в подгонке.
     holdout = t > 10
     if np.count_nonzero(holdout) < 3:
         raise ValueError('Мало точек проверки после 10 секунд')

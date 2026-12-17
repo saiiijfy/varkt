@@ -10,6 +10,7 @@ from model import G0, rk4
 from replay import columns
 
 
+# Прогнозирует движение до выгорания ускорителей по стартовым условиям.
 def integrate(times, launch, body, atmosphere, pad, *, thrust_factor=1., drag_area=None):
     """Advance position, inertial velocity, mass, scalar impulse and thrust delta-v."""
     radius, mu = body['radius_m'], body['mu_m3_s2']
@@ -25,6 +26,7 @@ def integrate(times, launch, body, atmosphere, pad, *, thrust_factor=1., drag_ar
         [e['count'] * e['throttle'] * e['vacuum_thrust_n'] for e in engines])
     isp_vac = np.array([e['vacuum_isp_s'] for e in engines])
     isp_sl = np.array([e['sea_level_isp_s'] for e in engines])
+    # Расход каждого типа двигателя равен вакуумной тяге, делённой на g₀ и Isp.
     flow = thrust_vac / (G0 * isp_vac)
     for engine, rate in zip(engines, flow, strict=True):
         if 'solid_fuel_kg_per_engine' in engine:
@@ -32,14 +34,17 @@ def integrate(times, launch, body, atmosphere, pad, *, thrust_factor=1., drag_ar
             if times[-1] > endurance:
                 raise ValueError('Прогноз ограничен начальным участком до выгорания ускорителей')
 
+    # Считает вектор ускорения, тягу, воздушную скорость и наклон.
     def forces(state):
         position, velocity = state[:3], state[3:6]
         distance = np.linalg.norm(position)
         height = distance - radius
         pressure = np.interp(height, h_axis, atmosphere['pressure_pa'])
         density = np.interp(height, h_axis, atmosphere['density_kg_m3'])
+        # Удельный импульс меняется между вакуумным и наземным значениями с давлением.
         ratio = np.clip(pressure / launch['pressure_reference_pa'], 0., 1.)
         total_thrust = float(np.sum(thrust_vac * (1. + ratio * (isp_sl / isp_vac - 1.))))
+        # Строим местные направления вверх и на восток в невращающихся осях Кербина.
         up = position / distance
         rotation_speed = np.cross(omega, position)
         east = rotation_speed / np.linalg.norm(rotation_speed)
@@ -47,11 +52,14 @@ def integrate(times, launch, body, atmosphere, pad, *, thrust_factor=1., drag_ar
                            / (launch['turn_end_m'] - launch['turn_begin_m']), 0., 1.)
         pitch = np.deg2rad(max(launch['minimum_pitch_deg'], 90. - 86.*fraction**.75))
         pointing = np.sin(pitch) * up + np.cos(pitch) * east
+        # Вычитаем вращение атмосферы. Сопротивление направлено против скорости относительно воздуха.
         air = velocity - rotation_speed
         drag = -0.5 * density * area * np.linalg.norm(air) * air
+        # Основное уравнение движения: тяга и сопротивление на единицу массы плюс тяготение.
         acceleration = (total_thrust * pointing + drag) / state[6] - mu * up / distance**2
         return acceleration, total_thrust, np.linalg.norm(air), np.rad2deg(pitch)
 
+    # Правая часть ОДУ для положения, скорости, массы, импульса и тяговой Δv.
     def rhs(_, state):
         acceleration, thrust, _, _ = forces(state)
         return np.r_[state[3:6], acceleration, -sum(flow), thrust, thrust/state[6]]
@@ -70,6 +78,7 @@ def integrate(times, launch, body, atmosphere, pad, *, thrust_factor=1., drag_ar
                 mass_flow_kg_s=np.full(len(times), flow.sum()), pitch_deg=np.array(pitch))
 
 
+# Сравнивает шесть величин Python и KSP на общих отметках времени.
 def compare_inputs(t, data, predicted, actual, atmosphere, output):
     density = np.interp(predicted['height_m'], atmosphere['height_m'],
                         atmosphere['density_kg_m3'])
@@ -109,6 +118,7 @@ def compare_inputs(t, data, predicted, actual, atmosphere, output):
         json.dumps(errors, indent=2), encoding='utf-8')
 
 
+# Берёт предстартовый отсчёт, запускает прогноз и сохраняет сравнение с KSP.
 def run(csv, inputs, atmosphere_path, output):
     launch = json.loads(inputs.read_text(encoding='utf-8'))
     body = json.loads(csv.with_suffix('.json').read_text(encoding='utf-8'))
@@ -132,6 +142,7 @@ def run(csv, inputs, atmosphere_path, output):
         ('area_minus_thirty_pct', 1., .7*launch['drag_area_m2']),
         ('area_plus_thirty_pct', 1., 1.3*launch['drag_area_m2']),
     ]
+    # Меняем по одному параметру, чтобы оценить чувствительность прогноза.
     for label, factor, area in variants:
         case = integrate(times, launch, body, atmosphere, pad, thrust_factor=factor, drag_area=area)
         sensitivities[label] = {field: float(case[field][-1]-pred[field][-1])
@@ -149,6 +160,7 @@ def run(csv, inputs, atmosphere_path, output):
         'elapsed_s': times, **{f'ksp_{key}': values for key, values in actual.items()},
         **{f'prediction_{key}': values for key, values in pred.items()},
     })
+    # Метрики для сравнения с калиброванным расчётом считаем на общем участке после 10 с.
     holdout = times > 10
     summary = dict(duration_s=float(times[-1]), samples=int(len(times)),
                    calibration_samples=0, holdout_samples=int(holdout.sum()),

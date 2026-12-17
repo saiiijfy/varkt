@@ -7,6 +7,7 @@ from record_krpc import FIELDS
 from replay import calculate
 
 class ModelTests(unittest.TestCase):
+    # Проверяет порядок сходимости RK4 на уравнении с точным решением.
     def test_rk4_converges(self):
         rhs = lambda _, y: y
         target = np.e
@@ -14,6 +15,7 @@ class ModelTests(unittest.TestCase):
         errors = [abs(rk4(rhs, 0, initial, 1, step)[0] - target) for step in (.25, .125, .0625)]
         self.assertTrue(all(a / b > 13 for a, b in zip(errors, errors[1:])))
 
+    # Сверяет массу и тяговую Δv с аналитическим расчётом.
     def test_vertical_mass_and_thrust_integral(self):
         params = {
             'p_start_pa': 101325., 'scale_height_m': 7000.,
@@ -34,12 +36,14 @@ class ModelTests(unittest.TestCase):
         self.assertLess(with_drag['speed_m_s'][-1], result['speed_m_s'][-1])
         self.assertGreater(with_drag['height_m'][-1], 0)
 
+    # Проверяет совпадение обеих высот апсид на круговой орбите.
     def test_apsides_circular(self):
         r = KERBIN_RADIUS + 80_000
         v = (KERBIN_MU / r)**.5
         np.testing.assert_allclose(apsides([r,0,0],[0,v,0],KERBIN_MU,KERBIN_RADIUS),
                                    [80_000,80_000], atol=.05)
 
+    # Проверяет орбиту при сбросе массы без тяги в тестовой модели.
     def test_replay_preserves_circular_orbit_across_unpowered_separation(self):
         r = KERBIN_RADIUS + 80_000.
         v = (KERBIN_MU / r)**.5
